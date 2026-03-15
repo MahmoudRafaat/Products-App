@@ -55,9 +55,3 @@ class FavProductsViewModel (private val repository: ProductsRepository): ViewMod
         }
     }
 }
-
-class FavProductFactory(private val repository: ProductsRepository): ViewModelProvider.Factory{
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return FavProductsViewModel(repository) as T
-    }
-}

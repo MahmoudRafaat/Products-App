@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.di_starterapplication.data.repository.ProductsRepositoryImpl
 import com.example.products_app.ProductsApplication
-import com.example.products_app.all.AllProductFactory
 import com.example.products_app.all.AllProductsViewModel
 import com.example.products_app.data.local.ProductsDataBase
 import com.example.products_app.data.local.ProductsLocalDataSource

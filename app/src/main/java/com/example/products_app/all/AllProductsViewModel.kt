@@ -57,8 +57,3 @@ class AllProductsViewModel(private val repository: ProductsRepository): ViewMode
     }
 
 }
-class AllProductFactory(private val repository: ProductsRepository): ViewModelProvider.Factory{
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return AllProductsViewModel(repository) as T
-    }
-}
