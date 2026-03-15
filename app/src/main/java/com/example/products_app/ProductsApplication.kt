@@ -1,14 +1,19 @@
 package com.example.products_app
 
 import android.app.Application
-import com.example.products_app.di.AppContainer
+import com.example.products_app.di.appModule
+import com.example.products_app.di.viewModelModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
 class ProductsApplication: Application() {
-     lateinit var appContainer: AppContainer
-         private set
+
 
     override fun onCreate() {
         super.onCreate()
-        appContainer = AppContainer(this)
+        startKoin {
+            androidContext(this@ProductsApplication)
+            modules(appModule, viewModelModule)
+        }
     }
 }

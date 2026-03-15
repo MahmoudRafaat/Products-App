@@ -12,15 +12,14 @@ import com.example.products_app.ProductsApplication
 import com.example.products_app.data.local.ProductsDataBase
 import com.example.products_app.data.local.ProductsLocalDataSource
 import com.example.products_app.data.remote.ProductsRemoteDataSourceImpl
+import org.koin.androidx.compose.koinViewModel
 
 class AllProductsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val appContainer = (application as ProductsApplication).appContainer
-            val factory= AllProductFactory(appContainer.productsRepository)
-            val viewModel = viewModel<AllProductsViewModel>(factory = factory)
 
+            val viewModel = koinViewModel<AllProductsViewModel>()
 
 
             AllProductsScreen(viewModel)

@@ -13,15 +13,14 @@ import com.example.products_app.all.AllProductsViewModel
 import com.example.products_app.data.local.ProductsDataBase
 import com.example.products_app.data.local.ProductsLocalDataSource
 import com.example.products_app.data.remote.ProductsRemoteDataSourceImpl
+import org.koin.androidx.compose.koinViewModel
 
 class FavProductsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
        // enableEdgeToEdge()
         setContent {
-            val appContainer = (application as ProductsApplication).appContainer
-            val factory= FavProductFactory(appContainer.productsRepository)
-            val viewModel = viewModel<FavProductsViewModel>(factory = factory)
+            val viewModel = koinViewModel<FavProductsViewModel>()
             FavProductsScreen(viewModel)
         }
     }
