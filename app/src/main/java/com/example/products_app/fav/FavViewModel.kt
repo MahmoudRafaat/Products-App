@@ -4,14 +4,16 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.products_app.data.model.Product
 import com.example.di_starterapplication.data.repository.ProductsRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class FavProductsViewModel (private val repository: ProductsRepository): ViewModel() {
+@HiltViewModel
+class FavProductsViewModel @Inject constructor (private val repository: ProductsRepository): ViewModel() {
     private val mutableMessage : MutableLiveData<String?> = MutableLiveData()
     val message : LiveData<String?> = mutableMessage
 
@@ -37,8 +39,6 @@ class FavProductsViewModel (private val repository: ProductsRepository): ViewMod
         }
     }
 
-
-
     fun removeProduct(product: Product?){
         if(product != null){
             viewModelScope.launch {
@@ -53,11 +53,5 @@ class FavProductsViewModel (private val repository: ProductsRepository): ViewMod
         }else{
             mutableMessage.postValue("Couldn't be removed from Favorites")
         }
-    }
-}
-
-class FavProductFactory(private val repository: ProductsRepository): ViewModelProvider.Factory{
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return FavProductsViewModel(repository) as T
     }
 }
